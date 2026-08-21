@@ -1,0 +1,20 @@
+create database company;
+use company;
+create table emp (id int primary key auto_increment,name varchar(30),
+ age int, slary int,dept varchar(20));
+describe emp;
+alter table emp modify slary int;
+alter table emp modify id int;
+alter table emp rename column slary to salary;
+insert into emp value(1,"Mohan",15,50000,"botany"),
+(2,"Kumar",20,40000,"IT"),
+(3,"dharani",22,50000,"python"),
+(4,"Anitha",26,35000,"HR"),
+(5,"Priya",29,400000,"Finance");
+select * from emp;
+set sql_safe_update=0;
+update emp set dept="Python Fullstack" where id=1;
+delete from emp where id=1;
+delete from emp where dept="IT" limit 1;
+select * from emp where id=3;
+select name from emp; 
